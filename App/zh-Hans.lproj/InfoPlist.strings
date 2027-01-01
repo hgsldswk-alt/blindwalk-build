@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "散步回放";
+"NSLocationWhenInUseUsageDescription" = "仅在你主动开始散步后记录路线，锁屏或切到后台时继续定位，结束后停止。可不授权，改走示例。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "散步期间在后台记录轨迹，用于到达后回放。结束后停止定位。";

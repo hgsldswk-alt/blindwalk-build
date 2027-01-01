@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "さんぽ再生";
+"NSLocationWhenInUseUsageDescription" = "散歩の開始後だけ、画面ロック中やバックグラウンドでも道を記録し、終了時に停止します。サンプルは許可なしで使えます。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "散歩中の道をバックグラウンドで記録し、到着後に再生します。散歩が終わると停止します。";

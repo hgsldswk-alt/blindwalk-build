@@ -1,0 +1,101 @@
+name: BlindWalk
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: zh-Hans
+  knownRegions: [zh-Hans, en, ja]
+settings:
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+  base:
+    APP_ID: com.hgsldswk.blindwalk
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: NO
+    CODE_SIGN_STYLE: Automatic
+targets:
+  WalkCore:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).core
+        DEFINES_MODULE: YES
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+  BlindWalk:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    dependencies:
+      - target: WalkCore
+        link: true
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: 散步回放
+        CFBundleDevelopmentRegion: zh-Hans
+        CFBundleLocalizations: [zh-Hans, en, ja]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIBackgroundModes: [location]
+        NSLocationWhenInUseUsageDescription: "仅在你主动开始散步后记录路线，锁屏或切到后台时继续定位，结束后停止。可不授权，改走示例。"
+        NSLocationAlwaysAndWhenInUseUsageDescription: "散步期间在后台记录轨迹，用于到达后回放。结束后停止定位。"
+  WalkCoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: WalkCore
+        link: true
+        embed: true
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).tests
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @loader_path/Frameworks @executable_path/Frameworks"
+  BlindWalkUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: BlindWalkUITests
+    dependencies:
+      - target: BlindWalk
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).uitests
+        TEST_TARGET_NAME: BlindWalk
+schemes:
+  BlindWalk:
+    build:
+      targets:
+        BlindWalk: all
+        WalkCoreTests: [test]
+    test:
+      config: Debug
+      targets: [WalkCoreTests]
+  BlindWalkUI:
+    build:
+      targets:
+        BlindWalk: all
+        BlindWalkUITests: [test]
+    test:
+      config: Debug
+      targets: [BlindWalkUITests]
